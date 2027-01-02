@@ -112,6 +112,9 @@ body:has(#hpzoom[open]) #rec,body:has(#hpzoom[open]) #rnow,body:has(#hpzoom[open
 #hpzoom:not(.wide) #zlist .zi{width:auto;max-width:100%}#hpzoom:not(.wide) .zoomtools{flex:1 0 100%;display:flex;flex-wrap:wrap}#hpzoom:not(.wide) .zoomtools>button{flex:1 1 70px}#hpzoom:not(.wide) .zoomtools>div,#hpzoom:not(.wide) #zmstat{flex:1 0 100%}#hpzoom:not(.wide) .zoomtools button{min-height:44px}
 /* 넓은 화면은 글씨와 단추를 키운다 */
 #hpzoom.big #zlist{font-size:20px;gap:5px}#hpzoom.big #zlist .zh{font-size:16px}#hpzoom.big #zlist .zh small{font-size:14px}#hpzoom.big #zlist .zi{min-height:36px;padding:6px 12px}#hpzoom.big #zlist #zring{font-size:15px;padding:6px}
+/* '27-01-03 쑤닐님 「정답은 같이 안 커지는데 정답도 같이 크게 보이게 해 줘. 내가 줌인을 하면」: 그림을 키우면 물건 이름도 커진다(크기는 zNames 가 칸에 맞춰 정한다) */
+#hpzoom.zname #zlist{font-size:var(--zn)}#hpzoom.zname #zlist .zi{padding-top:calc(var(--zn)*.2);padding-bottom:calc(var(--zn)*.2);min-height:0}
+#hpzoom.ztight .zoomtools{display:flex;flex-wrap:wrap;gap:5px}#hpzoom.ztight .zoomtools>div,#hpzoom.ztight #zmstat{flex:1 0 100%}#hpzoom.ztight .zoomtools>button{flex:1 1 0;min-width:34px;font-size:14px;padding:3px 0}#hpzoom.ztight #zfit{font-size:12.5px;letter-spacing:-.03em}#hpzoom.ztight #zlist .zi{min-height:0}
 #hpzoom.big .zoomtools button{min-height:46px;font-size:19px}#hpzoom.big #zside{padding:10px;gap:10px}
 /* 12-09 그림 확대 선 긋기(장면 확인 선과 같은 손맛): 손가락은 한 손가락 끌기, 두 손가락 확대를 페이지가 직접 맡는다(touch-action none).
    12-23 그림을 transform 으로 키우므로 굵기는 --u(화면 1px 이 그림 몇 px 인가)로 화면에서 늘 같게 */
@@ -363,7 +366,7 @@ body:has(#hpzoom[open]) #rec,body:has(#hpzoom[open]) #rnow,body:has(#hpzoom[open
 </div></div>
 <div id="stagewrap"><div id="stage"><div id="scenes"></div><div id="gpov">⏸ 잠깐 멈춤<small>오른쪽 「▶ 계속」이나 화면을 누르면 이어서 합니다</small></div><div id="cdown"></div><div id="strip"><div class="grp"><button id="s_home">🏠<br>홈</button><button id="s_fs">⛶<br>전체</button><button id="s_mute">🔊<br>켜짐</button></div><div class="grp"><button id="s_pause">⏸<br>멈춤</button><button id="s_ext">⏱<br>+30초</button><button type="button" id="s_zoom" style="display:none">🔍<br>확대</button></div><div class="grp end"><button id="s_rec">📝<br>평가</button><div class="grow" id="s_cnt"></div><button id="s_auto">⏩<br>자동 켜짐</button><button id="s_prev">◀<br>이전</button><button id="s_next">다음 ▶</button></div></div></div></div><div class="hint" id="hint"></div>
 <div id="memov"><div class="mvbar"><button class="ghost" id="mvclose">✕ 닫기</button><span id="mvtitle"></span><button type="button" class="ghost" id="mvzoom">그림 확대</button><label class="mvans"><input type="checkbox" id="mvans" checked> 정답 동그라미</label><span class="mvnav"><button class="ghost" id="mvprev">◀ 이전</button><span id="mvpos"></span><button class="ghost" id="mvnext">다음 ▶</button></span></div><div class="mvbody"><div class="mvpic" id="mvpic"></div><div class="mvlist" id="mvlist"></div></div></div>
-<div id="notes"><div class="nbox"><button class="ghost nx" id="nclose">닫기</button><h2>업데이트 내역</h2><div id="nlist"></div></div></div><div id="loading"><div class="sp"></div>불러오는 중…</div><div id="tools"><button type="button" id="brand" title="홈으로"><span class="bl">🏠 언니~ 난 다 찾았어</span><span class="bs">🏠 홈</span></button><span id="upd" title="누르면 업데이트 내역">최종 <b>01.03(일) 01:39</b> ⓘ</span><button id="rldbtn" title="새로고침">↻</button><button id="fsbtn">⛶ 전체</button><button id="mute">🔊 켜짐</button></div><button id="recback">📝 평가 이어 쓰기</button><div id="rnow"></div><div id="rec"><div class="card" id="recbox"></div></div>
+<div id="notes"><div class="nbox"><button class="ghost nx" id="nclose">닫기</button><h2>업데이트 내역</h2><div id="nlist"></div></div></div><div id="loading"><div class="sp"></div>불러오는 중…</div><div id="tools"><button type="button" id="brand" title="홈으로"><span class="bl">🏠 언니~ 난 다 찾았어</span><span class="bs">🏠 홈</span></button><span id="upd" title="누르면 업데이트 내역">최종 <b>01.03(일) 03:32</b> ⓘ</span><button id="rldbtn" title="새로고침">↻</button><button id="fsbtn">⛶ 전체</button><button id="mute">🔊 켜짐</button></div><button id="recback">📝 평가 이어 쓰기</button><div id="rnow"></div><div id="rec"><div class="card" id="recbox"></div></div>
 <dialog id="hpzoom" aria-label="그림 확대">
 <div id="zoomport" tabindex="0" autofocus aria-label="확대한 그림. 끌어서 둘러보고, 휠이나 두 손가락으로 크기를 바꿉니다"><div id="zoomart"><img id="zoomimage" alt="퍼즐 그림" draggable="false"><svg id="zrings" aria-hidden="true" preserveAspectRatio="none"></svg><svg id="zmarks" aria-hidden="true" preserveAspectRatio="none"></svg></div></div>
 <div id="zside"><output id="zread" class="zsr" aria-live="polite">100%</output>
@@ -1798,7 +1801,7 @@ async function saveRec(){
   var mver = p.ver || 'v01', mk = zmCurrent(p.rid, mver, REC.prior);   // 그림에 표시한 것의 사본(본은 표시 파일 m/, 위 zmPush)
   if (mk.at) { rec.marks = mk.r; rec.spots = mk.g; rec.marksVer = mver; rec.marksAt = mk.at; }
   if (zmDraft(p.rid, mver)) zmPush(zmCtx(p));
-  if (RLOG.rid === p.rid && RLOG.l.length) rec.cur = {b: '01.03(일) 01:39', ua: navigator.userAgent.replace(/^.*?\(|AppleWebKit.*?Gecko\) /g, '').slice(0, 90), l: RLOG.l.join(' ')};   // 12-25 커서 차례(위 RLOG)
+  if (RLOG.rid === p.rid && RLOG.l.length) rec.cur = {b: '01.03(일) 03:32', ua: navigator.userAgent.replace(/^.*?\(|AppleWebKit.*?Gecko\) /g, '').slice(0, 90), l: RLOG.l.join(' ')};   // 12-25 커서 차례(위 RLOG)
   if (!IDX.wt) {
     localStorage.setItem('hp-rec-' + p.rid + '-' + WHO.id, JSON.stringify(rec));
     ++memoRevision;
@@ -1824,7 +1827,7 @@ $('rldbtn').innerHTML = '<span class="ti">↻</span>';   // 11-26 쑤닐님 「�
  $('rldbtn').onclick = function(){ location.reload(); };   // 11-26 쑤닐님 「새로고침 버튼 하나만 넣어주라」
 // 12-02 쑤닐님: 문제와 메모에서 그림의 이음매를 확대해 본다.
 // 12-23 쑤닐님 「장면 확대 툴이 필요해 지금도 나쁘진 않은데 인타페이스 개선(문제랑 별개로) 좀」 → 다시 짬(Claude).
-//  여는 길: 장면에서 바로 두 손가락 벌리기, PC 휠, 정답 화면 두 번 누르기, 「🔍 확대」 단추(100%), 메모 보기 그림 누르기. 두 손가락을 작게 오므리면 닫힌다.
+//  여는 길: 장면에서 바로 두 손가락 벌리기, PC 휠, 정답 화면 두 번 누르기, 「🔍 확대」 단추(100%), 메모 보기 그림 누르기. 닫기는 단추로만('27-01-03, 전엔 작게 오므리면 닫혔다).
 //  푸는 중엔 확대한 채 눌러 맞힌다(시계는 멈춘 채, 11-22 「기둥 멈춤 = 그림은 보이며 찾기도 된다」와 같은 뜻). 정답과 메모 보기에선 이름을 누르면 그 자리로 간다.
 //  자리 셈은 모두 확대 창 안 좌표(zLocal)로 한다. ZV = 배율 l, 그림 왼쪽 위 x, y, 1배 크기 w, h, 그림 칸 pw, ph, rot = 무대처럼 90도 돌린 꼴.
 var zoom = $('hpzoom'), zoomPort = $('zoomport'), zoomImg = $('zoomimage'), zoomArt = $('zoomart');
@@ -1845,7 +1848,7 @@ function zShow(v){ ZV.l = v.l; ZV.x = v.x; ZV.y = v.y; var w = ZV.w * v.l, h = Z
   zoomArt.style.setProperty('--u', ZV.nw / w);
   zoomPort.classList.toggle('pan', v.l > 1);
   $('zfit').disabled = v.l <= 1; $('zfit').textContent = $('zread').textContent = Math.round(v.l * 100) + '%';   // 단추에 지금 배율, 누르면 100%
-  zoom.classList.add('mv'); clearTimeout(zoomIdle); zoomIdle = setTimeout(function(){ zoom.classList.remove('mv'); }, 160); }   // 움직이는 동안만 층으로 두고, 멈추면 그 배율로 다시 그려 또렷하게
+  zoom.classList.add('mv'); clearTimeout(zoomIdle); zoomIdle = setTimeout(function(){ zoom.classList.remove('mv'); zNameFit(); }, 160); }   // 움직이는 동안만 층으로 두고, 멈추면 그 배율로 다시 그려 또렷하게
 function zStop(){ if (zoomAnim) cancelAnimationFrame(zoomAnim); zoomAnim = 0; }
 function zoomScale(level, at){ if (!zoom.open) return; zStop(); zShow(zPlace(zClamp(level), at || zAtCenter())); }
 function zoomFly(level, at){ if (!zoom.open) return; zStop();   // 단추, 두 번 누르기, 이름 누르기: 0.22초에 옮겨 간다
@@ -1854,6 +1857,17 @@ function zoomFly(level, at){ if (!zoom.open) return; zStop();   // 단추, 두 �
     zShow(t < 1 ? {l: l, x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k} : b);
     zoomAnim = t < 1 ? requestAnimationFrame(step) : 0; })(); }
 // 화면 크기와 방향에 맞춰 그림 칸과 옆 칸을 다시 나눈다. 보던 가운데 자리는 그대로 둔다
+// 그림을 키우면 물건 이름도 키운다: 130%부터 1.3배, 200%부터 1.6배. 이름이 칸에 다 들어가는 가장 큰 크기로 줄여 맞춘다. 옆 칸 너비가 바뀌니 손을 뗀 뒤(zShow 의 쉬는 시계)에만 바꾼다
+// 낮은 화면(폰 가로)에서 이름이 많아 못 커지면 아래 단추 넷을 한 줄로 모아(ztight) 자리를 벌린다. 표시하는 중(zpen)에는 이름이 접혀 있으니 옆 칸을 그대로 둔다
+var ZNAME = 1;
+function zNameStep(l){ return l >= 1.95 ? 1.6 : l >= 1.3 ? 1.3 : 1; }
+function zNameFit(){ if (zoom.open && !zPinch && !zoomDrag && !zoomAnim && !ZM.stroke && !zoom.classList.contains('zpen') && zNameStep(ZV.l) !== ZNAME) zoomLayout(false); }
+function zNames(l){ var side = $('zside'), box = $('zlist'), c = zoom.classList, wide = c.contains('wide'), big = c.contains('big'), w0 = Math.min(220, Math.max(132, ZV.W * .115)), want = ZNAME = c.contains('zpen') ? 1 : zNameStep(l);
+  function put(k, tight){ c.toggle('ztight', tight); c.toggle('zname', k > 1.01); side.style.width = !wide ? '' : Math.round(Math.max(tight ? 172 : 0, w0 * k)) + 'px'; zoom.style.setProperty('--zn', Math.round((big ? 20 : 15) * k * 10) / 10 + 'px');
+    return box.scrollHeight <= box.clientHeight + 1 && side.scrollHeight <= side.clientHeight + 1; }
+  function best(tight){ for (var k = want; k > 1.01; k -= .05) if (put(k, tight)) return k; return put(1, tight) ? 1 : 0; }
+  var k = best(false); if (!wide || big || k >= want * .9 || (want === 1 && ZV.W - 172 < ZV.H * 1.5)) return;
+  if (best(true) <= k) best(false); }
 function zoomLayout(first){
   if (!zoom.open) return;
   var at = first ? {fx: .5, fy: .5} : zAtCenter(), side = $('zside'), W = innerWidth, H = innerHeight;
@@ -1863,7 +1877,7 @@ function zoomLayout(first){
   zoom.style.transform = ZV.rot ? 'translate(' + W + 'px,0) rotate(90deg)' : '';
   var wide = ZV.W > ZV.H;
   zoom.classList.toggle('wide', wide); zoom.classList.toggle('big', wide && ZV.H >= 700 && ZV.W >= 1200); zoom.classList.toggle('zlow', wide && ZV.H < 380);
-  side.style.width = !wide ? '' : Math.round(Math.min(220, Math.max(132, ZV.W * .115))) + 'px';
+  zNames(first ? 1 : ZV.l);
   ZV.pw = zoomPort.clientWidth; ZV.ph = zoomPort.clientHeight;
   var k = Math.min(ZV.pw / ZV.nw, ZV.ph / ZV.nh); ZV.w = Math.max(1, ZV.nw * k); ZV.h = Math.max(1, ZV.nh * k);
   zoomArt.style.width = ZV.w + 'px'; zoomArt.style.height = ZV.h + 'px';
@@ -1979,9 +1993,9 @@ function zmPaint(){
   $('zpentools').hidden = !(on || can && ZM.undo.length > 0); $('zertools').hidden = !can || !ZM.erase;   // S펜은 단추를 안 켜도 그어지니 그은 뒤엔 되돌리기가 보인다
   $('zerase').setAttribute('aria-pressed', !!ZM.erase); $('zerline').setAttribute('aria-pressed', eraserMode() === 'line'); $('zerpart').setAttribute('aria-pressed', eraserMode() === 'part');
   $('zundo').disabled = !ZM.ready || !ZM.undo.length; $('zclear').disabled = !ZM.ready || !mkN(ZM.m);
-  zoom.classList.toggle('zpen', on);
+  zoom.classList.toggle('zpen', on); if (!on) zNameFit();
   $('zmstat').textContent = can ? zmStatus() : '';
-  if (zoom.open && !s && (zoomPort.clientWidth !== ZV.pw || zoomPort.clientHeight !== ZV.ph)) zoomLayout(false); }   // 세로 꼴에서 단추 줄 수가 바뀌면 그림 칸 높이를 다시
+  if (zoom.open && !s && (zoomPort.clientWidth !== ZV.pw || zoomPort.clientHeight !== ZV.ph || (!zoom.classList.contains('ztight') && $('zlist').scrollHeight > $('zlist').clientHeight + 1))) zoomLayout(false); }   // 세로 꼴에서 단추 줄 수가 바뀌면 그림 칸 높이를 다시
 function zmSaveDraft(){ var c = ZM.ctx; if (!c) return; var q = MKQ[c.rid] || {};
   if (MYMK[c.rid] && mkSame(MYMK[c.rid], ZM.m) && !q.busy) { clearTimeout(q.t); zmDrop(c.rid); return; }   // 저장본과 같아지면 초안 없음
   var d = {ver: c.ver, lines: ZM.m.r, good: ZM.m.g, at: new Date().toISOString()}; MKD[c.rid] = d;
@@ -2021,8 +2035,8 @@ function zMid(){ var a = Array.from(zPointers.values()); return {x: (a[0].x + a[
 function zStartPinch(){ var m = zMid(), at = zAtPoint(m); zStop();
   zPinch = {gap: m.gap, level: ZV.l, fx: at.fx, fy: at.fy};
   zoomDrag = null; zoomTap = null; zoomPort.classList.remove('drag'); }
-function zMovePinch(){ var m = zMid(), l = Math.min(ZMAX, Math.max(.55, zPinch.level * m.gap / zPinch.gap));
-  zShow(zPlace(l, {fx: zPinch.fx, fy: zPinch.fy, lx: m.x, ly: m.y}, true)); }
+function zMovePinch(){ var m = zMid(), l = zClamp(zPinch.level * m.gap / zPinch.gap);   // '27-01-03 쑤닐님(383화 v01 총평) 「손으로 좁히면 이 확대 화면이 사라지거든요 … 아무리 작아져 봤자 100%는 유지되게끔」: 100%보다 작아지지 않고, 오므려도 닫히지 않는다(닫기 단추로만)
+  zShow(zPlace(l, {fx: zPinch.fx, fy: zPinch.fy, lx: m.x, ly: m.y}, l > 1)); }
 function zoomOpen(source, step, ctx, p){
   if (zoom.open || !source || !source.getAttribute('src')) return false;
   zoomStep = step || null; zoomPuz = p || (step && step.p) || null; zoomResume = null; zoomTap = null; zoomSel = 0; zoomRing = false;   // 12-30 쑤닐님(334화 v05 총평) 「정답 표시는 꺼짐이 기본으로 해줘」: 열 때마다 꺼진 채로, 단추를 누르면 켜진다
@@ -2106,7 +2120,7 @@ function zTapAt(q){ var at = zAtPoint(q), s = zoomStep; if (at.fx < 0 || at.fx >
     return; }
   var now = performance.now(), t = zoomTap; zoomTap = {t: now, x: q.x, y: q.y};
   if (t && now - t.t < 350 && Math.hypot(q.x - t.x, q.y - t.y) < 30) { zoomTap = null; if (zoomSel) { zoomSel = 0; zoomList(); } if (ZV.l < 1.4) zoomFly(2.5, at); else zoomFly(1); } }
-// 한 손가락 = 끌기(확대 중 이동), 두 손가락 = 확대, 축소(두 손가락을 댄 뒤엔 다 뗄 때까지 끌기 없음, 전체보다 많이 오므리고 떼면 닫힘). 마우스 = 확대 중 끌기.
+// 한 손가락 = 끌기(확대 중 이동), 두 손가락 = 확대, 축소(두 손가락을 댄 뒤엔 다 뗄 때까지 끌기 없음, 100%에서 멈춤). 마우스 = 확대 중 끌기.
 // 선 긋기: S펜은 늘, 손가락과 마우스는 「펜」을 켰을 때. S펜으로 긋는 중엔 다른 닿음(손바닥)을 무시하고, 손가락으로 긋다 둘째 손가락이 닿으면 그 선을 버리고 확대로.
 zoomPort.addEventListener('pointerdown', function(e){
   if (e.button !== 0 && !penErases(e)) return;
@@ -2147,7 +2161,7 @@ function zEnd(e){
   }
   zPointers.delete(e.pointerId);
   if (zoomDrag && zoomDrag.id === e.pointerId) { var d = zoomDrag; zoomDrag = null; zoomPort.classList.remove('drag'); if (!d.moved && e.type === 'pointerup') zTapAt(zLocal(e.clientX, e.clientY)); }
-  if (zPinch && zPointers.size < 2 && !zPinch.done) { zPinch.done = true; if (ZV.l < .8) { zoom.close(); return; } zoomFly(ZV.l < 1.05 ? 1 : ZV.l); }
+  if (zPinch && zPointers.size < 2 && !zPinch.done) { zPinch.done = true; zoomFly(ZV.l < 1.05 ? 1 : ZV.l); }
   if (!zPointers.size) zPinch = null; }
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(t){ zoomPort.addEventListener(t, zEnd); });
 function zWheel(e){ return Math.exp(-e.deltaY * (e.deltaMode ? 33 : 1) * (e.ctrlKey ? .01 : .0022)); }   // 마우스 한 칸(100) = 1.25배, 터치패드 벌리기(ctrl+휠)는 더 잘게
